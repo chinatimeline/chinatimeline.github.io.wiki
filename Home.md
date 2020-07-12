@@ -70,7 +70,7 @@ cmmei <chanmei007@gmail.com>
 
 ### 解决方案
 1. 所有敏感项目都在虚拟机中进行，与日常用电脑完全隔离，使用双虚拟机方案通过Tor访问网络。
-2. 对每个git项目使用局部配置
+2. 对每个git项目单独配置局部用户名和密钥对
 ```
 git config --local user.email "youremail@example.com"
 git config --local user.name "Your Name"

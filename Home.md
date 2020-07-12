@@ -53,3 +53,27 @@ https://<your-gitlab-username>.gitlab.io
 有了不跟信用卡挂钩的免费主机、免费二级域名、免费数据库，你就做到了「真匿名」，即便中共攻破了所有的服务器和提供商，最多也就是破坏你的应用或网站而已，绝对没办法查到你的真实身份。只要你严格的通过Tor实施「真匿名部署」，中共要查到你的真实身份得先攻陷CIA才行。中共御用黑客真能攻陷CIA的网络的话，先抓一堆党政军内的CIA线人和间谍，再要称霸全世界，轮得到抓你或者编程随想这种小咖吗？
 
 「真匿名部署」动态应用，希望掀起一股风暴，让Telegram机器人、反共论坛、以及各种创意的动态服务遍地开花，让我们从中共手中抢回更多本来属于公民的信息权和言论自由。
+
+## Git项目匿名安全措施 
+端点星事件蔡伟和陈玫被捕，TerminusBot为蔡伟的分析
+https://github.com/2049bbs/2049bbs.github.io/blob/master/README.md
+
+### 如何查看某个git项目的所有作者和邮箱
+`git shortlog -sne --all`
+
+导致蔡伟泄漏身份的github用户名和邮箱 
+tsai1993 <caiw15@mails.tsinghua.edu.cn>
+导致陈玫泄漏身份的github邮箱
+cmmei <chanmei007@gmail.com>
+
+造成身份泄漏的可能原因：敏感项目未与日常计算机隔离，在使用git时因疏忽而使用了默认的全局设置，即日常的git用户名和邮箱。
+
+### 解决方案
+1. 所有敏感项目都在虚拟机中进行，与日常用电脑完全隔离，使用双虚拟机方案通过Tor访问网络。
+2. 对每个git项目使用局部配置
+```
+git config --local user.email "youremail@example.com"
+git config --local user.name "Your Name"
+git config --local core.sshCommand "ssh -i ~/.ssh/project-specific-private-key -F /dev/null"
+
+参考 https://superuser.com/questions/232373/how-to-tell-git-which-private-key-to-use/868699
